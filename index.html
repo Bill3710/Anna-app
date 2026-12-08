@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meeting Notes to Slides</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #172c2a;
+      background: #f3f5ef;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 60rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+    h1 { margin: 0 0 1.5rem; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+    label { display: block; font-weight: 650; margin-bottom: .5rem; }
+    textarea {
+      display: block; width: 100%; min-height: 9rem; padding: .9rem;
+      border: 1px solid #82948b; border-radius: .65rem; resize: vertical;
+      color: inherit; background: #fff; font: inherit;
+    }
+    button {
+      min-height: 2.65rem; padding: .55rem 1rem; font: inherit;
+      font-weight: 650; color: #fff; background: #14594a; border: 0;
+      border-radius: .5rem; cursor: pointer;
+    }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #9a5c13; outline-offset: 3px; }
+    form button { margin-top: .8rem; }
+    #status { min-height: 1.5em; }
+    #status[data-error] { color: #992a24; }
+    #preview { margin-top: 1rem; }
+    article {
+      aspect-ratio: 16 / 9; min-height: 13rem; overflow: auto;
+      display: flex; flex-direction: column; justify-content: safe center;
+      padding: clamp(1rem, 5vw, 3rem); color: #fff; background: #163c34;
+      border-top: .4rem solid #e3b76d; border-radius: .7rem;
+      overflow-wrap: anywhere;
+    }
+    article h2 { margin: 0; font-size: clamp(1.35rem, 3.5vw, 2.6rem); }
+    article ul { padding-left: 1.25em; margin-bottom: 0; line-height: 1.6; }
+    article li + li { margin-top: .3em; }
+    nav { display: flex; justify-content: space-between; gap: .5rem;
+      align-items: center; padding-top: .75rem; }
+  </style>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>会议记录转幻灯片</h1>
+    <form id="generator">
+      <label for="notes">会议记录</label>
+      <textarea id="notes" required placeholder="粘贴会议笔记或转录文本"></textarea>
+      <button id="generate" type="submit">生成幻灯片</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="preview" aria-label="幻灯片预览" hidden>
+      <article aria-labelledby="slide-title">
+        <h2 id="slide-title"></h2>
+        <ul id="slide-bullets"></ul>
+      </article>
+      <nav aria-label="幻灯片翻页">
+        <button id="previous" type="button">上一页</button>
+        <span id="page-number" aria-live="polite"></span>
+        <button id="next" type="button">下一页</button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
